@@ -1,0 +1,319 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\setstretch{1.2}
+
+\title{Lab 1: Volume of an optics base}
+\author{
+    Anthony Shea \\[0.3em]
+    Course Number: PHYS 353 \\
+    Lab Section: 3 \\[0.3em]
+    Institution: Colorado State University \\[0.3em]
+    Lab Partner: Jesse Kiedrowski \\[0.3em]
+    Lab Partner: Ellen Raad
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Objective}
+
+Our objective was to measure the volume of a ThorLabs BA2(/M) Base. Below is a picture of the Base.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.25\textwidth]{ThorLabsBA2Base.png}
+    \caption{ThorLabs BA2/M Base}
+    \label{fig:BA2}
+\end{figure}
+
+\section{Theory}
+
+Uncertainty in a Function of Several Variables
+
+\begin{equation}
+\delta q = \sqrt{(\frac{\partial q}{\partial x} \delta x)^2 + ... + (\frac{\partial q}{\partial z} \delta z)^2 }
+\end{equation}
+
+This was from An Introduction to Error Analysis by John R. Taylor equation 3.47 \cite[p.~75]{taylor}.
+
+For the volume of a rectangular box that is length times width times height:
+\begin{equation}
+    V(L,W,H) = L * W * H 
+\end{equation}
+the uncertainty of the volume is:
+\begin{equation}
+    \delta V = \sqrt{(\frac{\partial V}{\partial L} \delta L)^2 + (\frac{\partial V}{\partial W} \delta W)^2 + (\frac{\partial V}{\partial H} \delta H)^2 }
+\end{equation}
+
+This simplifies to 
+
+\begin{equation}
+    \delta V = \sqrt{(W*H* \delta L)^2 + (L*H* \delta W)^2 + (L*W* \delta H)^2 }
+\end{equation}
+
+For one step later on we need an uncertainty for volume where the length is derived from one measurement and the best measurement of the width. 
+
+\begin{equation}
+L2 = L1 - (2 * W)
+\end{equation}
+
+Where L1 is the original measurement and L2 is the new derived Length. If we have the uncertainty for both the original measurement and the width, the new uncertainty should be
+
+\begin{equation}
+    \delta L2 = \sqrt{(\frac{\partial L2}{\partial L1} \delta L1)^2 + (\frac{\partial L2}{\partial W} \delta W)^2 }
+\end{equation}
+
+which becomes
+
+\begin{equation}
+    \delta L2 = \sqrt{1*\delta L2)^2 + (-2*\delta W)^2 }
+\end{equation}
+
+Additionally, later in the report we will need an equation for the uncertainty in the volume of a cylinder where the uncertainty in the radius and the height are known.
+
+\begin{equation}
+    V = \pi r^2 h
+\end{equation}
+
+we start with
+
+\begin{equation}
+    \delta V = \sqrt{(\frac{\partial V}{\partial r} \delta r)^2 + (\frac{\partial V}{\partial h} \delta h)^2 }
+\end{equation}
+
+which is evaluated to
+
+\begin{equation}
+    \delta V = \sqrt{(2r\pi h\delta r)^2 + (\pi r^2 \delta h)^2 }
+\end{equation}
+
+\section{Experimental Procedure}
+
+We measured the length of the optic base to be 1.9975 $\pm$ 0.0005 inches. We measured the width at 3.0025 $\pm$ 0.0005 inches. The height of the base was 0.3555 $\pm$ 0.0005 inches for the left and right thirds and 0.3385 $\pm$ 0.0005 inches for the middle third. The length of the left and right thirds of the base was 0.9895 $\pm$ 0.0005 inches. The length of the middle third was 1.0125 $\pm$ 0.0005 inches. For the rectangular cut out with the circular end caps (which I will later call a squircle rectangular box) we measured a length of 1.5295 $\pm$ 0.0005 inches. We measured a width of 0.2775 $\pm$ inches. Due to these only appearing in the left and right thirds they had a height of 0.3555 $\pm$ 0.0005 inches. Lastly, the three cylindrical cut outs in the middle third had two diameters. The larger circle was measured to be 0.4050 $\pm$ 0.0005 inches and had a depth of 0.2545 $\pm$ 0.0005 inches. The smaller circle had a diameter of 0.2555 $\pm$ 0.0005 inches and a depth that was the full height of the middle third, or 0.3385 $\pm$ 0.0005 inches.
+
+Below is a depiction (not to scale) of those measurements.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.50\textwidth, angle=270]{BA2_Measurements_1.JPG}
+    \caption{Measurements}
+    \label{fig:BA2_Measurements}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.50\textwidth, angle=270]{BA2_Measurements_2.JPG}
+    \caption{Measurements}
+    \label{fig:BA2_Measurements_2}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.50\textwidth, angle=270]{BA2_Measurements_3.JPG}
+    \caption{Measurements}
+    \label{fig:BA2_Measurements_3}
+\end{figure}
+
+\section{Experimental Results and Analysis}
+
+We can start by using assuming that the object is a regular rectangular box and then get more precise from there. In which case, the volume is length time width time height, or 
+
+\begin{equation}
+    V = 1.9975 * 3.0025 * 0.3555
+\end{equation}
+
+and 
+
+\begin{equation}
+\begin{split}
+    \delta V = \\[0.3em]
+    \sqrt {(3.0025*0.3555*0.0005)^2 + (1.9975*3.0025*0.0005)^2 + (1.9975*3.0025*0.0005)^2 }
+\end{split}
+\end{equation}
+
+\begin{equation}
+    V = 2.132 \pm 0.003
+\end{equation}
+inches cubed.
+
+Next we can break the problem into three smaller rectangular boxes to account for the smaller height in the middle third of the optic base.
+
+The volumes for each ends are 
+
+\begin{equation}
+    V = 1.9975 * 0.9895 * 0.3555
+\end{equation}
+
+And the volume for the middle is
+
+\begin{equation}
+    V = 1.9975 * 1.0125 * 0.3555
+\end{equation}
+
+The uncertainty calculation is now 
+
+\begin{equation}
+\begin{split}
+    \delta V = \\[0.3em]
+    \sqrt {(0.9895*0.3555*0.0005)^2 + (1.9975*0.9895*0.0005)^2 + (1.9975*0.9895*0.0005)^2 }
+\end{split}
+\end{equation}
+
+and 
+
+\begin{equation}
+\begin{split}
+    \delta V = \\[0.3em]
+    \sqrt {(1.0125*0.3555*0.0005)^2 + (1.9975*1.0125*0.0005)^2 + (1.9975*1.0125*0.0005)^2 }
+\end{split}
+\end{equation}
+
+respectively.
+
+The new volume is now:
+\begin{equation}
+    V = 2 * 0.703 + 0.685 \pm 0.001
+\end{equation}
+ inches cubed.
+
+ or 
+
+ \begin{equation}
+     V = 2.090 \pm 0.001
+ \end{equation}
+inches cubed.
+
+Now that we have taken into account the slight height difference in the middle third, we need to take into account the rectangular holes with circular end caps on the two end thirds of the base. First we need to find the volume of the rectangular squircle box shape and then subtract it from our previous volume measurements, then adjust our uncertainty based on the uncertainty of the shape we are subtracting. 
+
+
+We can solve for the volume most easily by treating the object as a rectangular box and a cylinder. We can use the full object's height and width, but we need to remove the length of the end caps. Thus, the volume of just the rectangular box is 
+
+\begin{equation}
+    V = (1.5295 - 2*0.2775) * 0.2775 * 0.3555
+\end{equation}
+inches cubed.
+simplified,
+
+\begin{equation}
+    V = 0.09613564312500002
+\end{equation}
+inches cubed.
+
+The uncertainty of the derived length is
+
+\begin{equation}
+    \delta L2 = \sqrt{1*0.0005)^2 + (-2*0.0005)^2 }
+\end{equation}
+
+which is 
+
+\begin{equation}
+    \delta L2 = 0.001
+\end{equation}
+
+Therefore the uncertainty of volume of the whole shape is
+
+\begin{equation}
+\begin{split}
+    \delta V = \\[0.3em]
+    \sqrt {(0.2775*0.3555*0.001)^2 + (0.9745*0.3555*0.0005)^2 + (0.9745*0.2775*0.0005)^2 }
+\end{split}
+\end{equation}
+
+which simplifies to,
+
+\begin{equation}
+    \delta V = 0.0002
+\end{equation}
+
+putting it all together we get
+
+\begin{equation}
+    V = 0.0961\pm 0.0002
+\end{equation}
+
+inches cubed.
+
+Now for the cylindrical end caps.
+
+\begin{equation}
+    V = \pi * (0.2775/2)^2 * 0.3555
+\end{equation}
+
+and the uncertainty is
+
+\begin{equation}
+    \delta V = \sqrt{(2(0.2775/2)\pi 0.3555 * 0.0005)^2 + (\pi (0.2775/2)^2 0.0005)^2 }
+\end{equation}
+
+Which gives us
+
+\begin{equation}
+    V = 0.02150\pm 0.00016
+\end{equation}
+
+Now, if we take the total volume and subtract the volume of the squircle rectangular box openings we get,
+
+\begin{equation}
+    V = (2.090 - 0.02150) \pm \sqrt{0.001^2 + 0.00016^2}
+\end{equation}
+
+Which simplifies to
+
+\begin{equation}
+    V = 2.047 \pm 0.001
+\end{equation}
+
+inches cubed.
+
+Lastly, there are two more cylindrical shapes that we need to calculate the volume of and then subtract three of each them. We can use the same error propagation formulas as before for cylinders and plug them into our previously derived formulas. 
+
+\begin{equation}
+    V = \pi * (0.2555/2)^2 * (0.3385-0.2545)
+\end{equation}
+
+\begin{equation}
+    V = \pi * (0.4050/2)^2 * 0.2545
+\end{equation}
+
+and the uncertainties are
+
+\begin{equation}
+    \delta V = \sqrt{(2(0.2555/2)\pi (0.3385-0.2545) 0.0005)^2 + (\pi (0.2555/2)^2 0.0005)^2 }
+\end{equation}
+
+\begin{equation}
+    \delta V = \sqrt{(2(0.4050/2)\pi (0.2545) 0.0005)^2 + (\pi (0.4050/2)^2 0.0005)^2 }
+\end{equation}
+
+The two remaining volumes to subtract are:
+
+\begin{equation}
+    V = 0.00431 \pm 0.00004
+\end{equation}
+
+\begin{equation}
+    V = 0.032786 \pm 0.00017
+\end{equation}
+
+Subtracting both of those three times we get
+
+\begin{equation}
+    V = 1.94 \pm 0.001
+\end{equation}
+
+inches cubed.
+
+\section{Conclusions}
+
+
+In conclusion we found the volume of the object to be 1.94 inches cubed. We had an uncertainty of 0.001 of an inch. Verifying our measurements on the ThorLabs website we can see that the manufacturer intended for the length to be 2 inches, the width to be 3 inches and the height to be 3/8s of an inch. These measurements were not always within our uncertainty, but I believe with repeated measurements we would have came closer to the true value. Additionally, it may be likely that the object was not manufactured to perfect precision.
+
+\bibliographystyle{plain}
+\bibliography{biblio}
+\end{document}
